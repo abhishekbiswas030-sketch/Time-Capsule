@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Create Time Capsule</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <div class="container">
+    <div class="form-box">
+      <h2>Create Your Time Capsule</h2>
+      <p class="subtext">Preserve your thoughts, memories, or moments for the future.</p>
+
+      <form id="capsuleForm" enctype="multipart/form-data">
+        <!-- Message Section -->
+        <div class="form-section">
+          <label for="message">📝 Your Message</label>
+          <textarea id="message" placeholder="Type your message here..." rows="4"></textarea>
+        </div>
+
+        <!-- File Upload Section -->
+        <div class="form-section">
+          <label for="photo">📷 Upload Photo</label>
+          <input type="file" id="photo" accept="image/*" />
+
+          <label for="video">🎥 Upload Video</label>
+          <input type="file" id="video" accept="video/*" />
+        </div>
+
+        <hr class="divider" />
+
+        <!-- Gmail + Timer -->
+        <div class="form-section">
+          <h4>📩 Provide Gmail ID to get the message whenever you want!</h4>
+
+          <label for="email">Gmail Address</label>
+          <input type="email" id="email" placeholder="example@gmail.com" required />
+
+          <label for="deliveryTime">⏰ Select Date & Time to Receive</label>
+          <input type="datetime-local" id="deliveryTime" required />
+        </div>
+
+        <button type="submit">📦 Save Capsule</button>
+        <p id="messageResult"></p>
+      </form>
+
+      <p class="link-text">
+        <a href="index.html">← Back to Login</a>
+      </p>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("capsuleForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const email = document.getElementById("email").value.trim();
+      const deliveryTime = document.getElementById("deliveryTime").value;
+      const result = document.getElementById("messageResult");
+
+      if (!email.endsWith("@gmail.com")) {
+        result.textContent = "❌ Please enter a valid Gmail address.";
+        result.style.color = "red";
+        return;
+      }
+
+      if (!deliveryTime) {
+        result.textContent = "❌ Please choose a valid date and time.";
+        result.style.color = "red";
+        return;
+      }
+
+      result.textContent = `✅ Capsule saved! Scheduled for ${new Date(deliveryTime).toLocaleString()}`;
+      result.style.color = "green";
+    });
+  </script>
+</body>
+</html>
